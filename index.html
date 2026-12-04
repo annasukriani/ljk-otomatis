@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LJK Scanner 25 Soal (Format LJK 40 Nomor)</title>
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & RESET (OFFLINE-FIRST, TAILWIND-LIKE)
+       ========================================================= */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #10b981;
+      --success-hover: #059669;
+      --success-soft: #ecfdf5;
+      --danger: #f43f5e;
+      --danger-hover: #e11d48;
+      --danger-soft: #fff1f2;
+      --warning: #f59e0b;
+      --warning-soft: #fffbeb;
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4, p { margin: 0; }
+    button, input, select { font-family: inherit; }
+
+    /* Scrollbar halus */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--surface-alt); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+    /* =========================================================
+       LAYOUT & HEADER
+       ========================================================= */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header.app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .active-key-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      border: 1px solid #c7d2fe;
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      font-size: 12px;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .active-key-pill select {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      max-width: 210px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    /* Navigasi Tab */
+    .tabs-nav {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      margin-bottom: -1px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 14px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    main {
+      flex: 1;
+      padding: 20px 0 36px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* =========================================================
+       KOMPONEN UI UMUM (CARD, GRID, FORM, BUTTON)
+       ========================================================= */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-body { padding: 18px; }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--text); }
+    .card-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    .grid-2-cam {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .grid-2-keys {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-2-cam { grid-template-columns: 7fr 5fr; }
+      .grid-2-keys { grid-template-columns: 4fr 8fr; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s, transform 0.1s;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: var(--radius-sm); }
+    .btn-lg { padding: 12px 18px; font-size: 14px; font-weight: 700; }
+    .btn-block { width: 100%; }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: var(--success-hover); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: var(--danger-hover); }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger-hover); border-color: #fecdd3; }
+    .btn-danger-soft:hover:not(:disabled) { background: #ffe4e6; }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover:not(:disabled) { background: #e2e8f0; }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn-warning-soft { background: var(--warning-soft); color: #92400e; border-color: #fde68a; }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    .quick-input-box {
+      background: var(--primary-soft);
+      border: 1px solid #c7d2fe;
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .quick-input-field {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius);
+      border: 2px solid #a5b4fc;
+      background: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text);
+      outline: none;
+    }
+
+    .quick-input-field:focus { border-color: var(--primary); }
+
+    /* Stat Boxes */
+    .stat-mini {
+      border-radius: var(--radius);
+      padding: 10px 8px;
+      text-align: center;
+      border: 1px solid transparent;
+    }
+    .stat-mini-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-mini-val { font-size: 20px; font-weight: 800; line-height: 1.2; margin-top: 2px; }
+    .stat-correct { background: var(--success-soft); border-color: #a7f3d0; color: #047857; }
+    .stat-wrong { background: var(--danger-soft); border-color: #fecdd3; color: #be123c; }
+    .stat-blank { background: var(--warning-soft); border-color: #fde68a; color: #b45309; }
+    .stat-score { background: var(--primary); color: #fff; }
+
+    /* =========================================================
+       VIEWFINDER KAMERA & OVERLAY LJK 40 (AKTIF 1-25)
+       ========================================================= */
+    .camera-stage {
+      position: relative;
+      background: #0f172a;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .camera-stage video,
+    .camera-stage canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .camera-stage canvas { object-fit: contain; }
+
+    .camera-placeholder {
+      text-align: center;
+      padding: 24px;
+      color: #94a3b8;
+      max-width: 300px;
+    }
+
+    .camera-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Bingkai OMR 84% x 86% */
+    .omr-frame {
+      position: relative;
+      width: 84%;
+      height: 86%;
+      border: 2px solid rgba(16, 185, 129, 0.9);
+      border-radius: 6px;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.48);
+    }
+
+    .omr-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: #34d399;
+      border-style: solid;
+    }
+    .omr-tl { top: -2px; left: -2px; border-width: 4px 0 0 4px; }
+    .omr-tr { top: -2px; right: -2px; border-width: 4px 4px 0 0; }
+    .omr-bl { bottom: -2px; left: -2px; border-width: 0 0 4px 4px; }
+    .omr-br { bottom: -2px; right: -2px; border-width: 0 4px 4px 0; }
+
+    .omr-midline {
+      position: absolute;
+      top: 4%;
+      bottom: 4%;
+      left: 50%;
+      border-left: 1px dashed rgba(52, 211, 153, 0.7);
+    }
+
+    .omr-tag {
+      position: absolute;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.75);
+      color: #6ee7b7;
+    }
+
+    /* Area Aktif 21-25 (5 baris teratas dari 20 baris = ~26% tinggi) */
+    .omr-active-21-25 {
+      position: absolute;
+      top: 4%;
+      right: 3%;
+      width: 45%;
+      height: 25%;
+      border: 2px solid #34d399;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    /* Area Diabaikan 26-40 (15 baris terbawah) */
+    .omr-ignored-zone {
+      position: absolute;
+      top: 30%;
+      bottom: 4%;
+      right: 3%;
+      width: 45%;
+      border-radius: 4px;
+      border: 1px dashed rgba(248, 250, 252, 0.45);
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(15, 23, 42, 0.58),
+        rgba(15, 23, 42, 0.58) 8px,
+        rgba(51, 65, 85, 0.58) 8px,
+        rgba(51, 65, 85, 0.58) 16px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .omr-ignored-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 4px 8px;
+      border-radius: 6px;
+      line-height: 1.3;
+    }
+
+    /* =========================================================
+       GRID JAWABAN 25 SOAL (2 KOLOM: 1-20 & 21-25)
+       ========================================================= */
+    .answers-2col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .answers-2col { grid-template-columns: 1fr 1fr; }
+    }
+
+    .ans-col { display: flex; flex-direction: column; gap: 6px; }
+
+    .ans-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .ans-row.is-correct { background: var(--success-soft); border-color: #a7f3d0; }
+    .ans-row.is-wrong { background: var(--danger-soft); border-color: #fecdd3; }
+    .ans-row.is-blank { background: var(--warning-soft); border-color: #fde68a; }
+
+    .ans-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      width: 24px;
+    }
+
+    .ans-opts { display: flex; gap: 5px; }
+
+    .opt-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-alt);
+      color: #475569;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s, color 0.12s, transform 0.1s;
+    }
+    .opt-btn:hover { background: #e2e8f0; }
+    .opt-btn.selected-key { background: var(--primary); color: #fff; }
+    .opt-btn.selected-correct { background: var(--success); color: #fff; }
+    .opt-btn.selected-wrong { background: var(--danger); color: #fff; }
+    .opt-btn.hint-correct { background: var(--success-soft); color: #047857; box-shadow: inset 0 0 0 1.5px var(--success); }
+
+    .ignored-info-box {
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* =========================================================
+       TABEL REKAP & ANALISIS BUTIR SOAL
+       ========================================================= */
+    .table-wrap { overflow-x: auto; }
+    table.recap-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    table.recap-table th {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.recap-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    table.recap-table tr:hover td { background: #f8fafc; }
+
+    .score-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .score-pass { background: #d1fae5; color: #065f46; }
+    .score-fail { background: #ffe4e6; color: #9f1239; }
+
+    .method-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .method-pill.manual { background: #f1f5f9; color: #334155; }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) { .analysis-grid { grid-template-columns: repeat(5, 1fr); } }
+
+    .analysis-card {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill { height: 100%; border-radius: 999px; }
+
+    /* =========================================================
+       CETAK LJK (FORMAT 40 NOMOR, A4)
+       ========================================================= */
+    #print-area {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      max-width: 794px;
+      margin: 0 auto;
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .ljk-header {
+      text-align: center;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ljk-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+
+    .ljk-meta-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .ljk-meta-row span.lbl { font-weight: 700; width: 105px; flex-shrink: 0; }
+    .ljk-meta-row span.line { flex: 1; border-bottom: 1px solid #0f172a; height: 18px; }
+
+    .ljk-omr-box {
+      position: relative;
+      border: 2px solid #0f172a;
+      padding: 26px 28px;
+    }
+
+    .ljk-marker {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: #000;
+    }
+    .m-tl { top: 6px; left: 6px; }
+    .m-tr { top: 6px; right: 6px; }
+    .m-bl { bottom: 6px; left: 6px; }
+    .m-br { bottom: 6px; right: 6px; }
+
+    .ljk-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+
+    .ljk-col { display: flex; flex-direction: column; gap: 7px; }
+
+    .ljk-q-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+    }
+    .ljk-q-num {
+      font-size: 12px;
+      font-weight: 700;
+      width: 24px;
+      text-align: right;
+    }
+    .ljk-bubbles {
+      display: flex;
+      justify-content: space-between;
+      flex: 1;
+      max-width: 205px;
+    }
+    .ljk-bubble {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      border: 1.8px solid #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    /* Mode Tandai 26-40 Tidak Digunakan */
+    .ljk-q-row.unused-marked {
+      opacity: 0.35;
+    }
+    .ljk-q-row.unused-marked::after {
+      content: "";
+      position: absolute;
+      left: 26px;
+      right: 0;
+      top: 50%;
+      border-top: 1.5px solid #0f172a;
+    }
+    .ljk-unused-banner {
+      display: none;
+      margin: 4px 0 2px 26px;
+      padding: 2px 6px;
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+      border: 1px dashed #0f172a;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .show-unused-mark .ljk-unused-banner { display: block; }
+
+    @media print {
+      body { background: #fff !important; }
+      .no-print { display: none !important; }
+      main { padding: 0 !important; }
+      .container { max-width: 100% !important; padding: 0 !important; }
+      #tab-print { display: block !important; }
+      #print-area {
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      @page { size: A4 portrait; margin: 10mm; }
+    }
+
+    /* =========================================================
+       MODAL & TOAST
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 380px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      padding: 11px 16px;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+      animation: slideUp 0.22s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .hidden { display: none !important; }
+    .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .text-xs { font-size: 12px; }
+    .text-muted { color: var(--text-muted); }
+    .font-bold { font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       HEADER & NAVIGASI TAB
+       ========================================================= -->
+  <header class="app-header no-print">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">LJK Scanner 25 Soal</h1>
+            <p class="brand-sub">Format LJK 40 Nomor (Opsi A–E • No. 26–40 Diabaikan)</p>
+          </div>
+        </div>
+
+        <div class="active-key-pill">
+          <span class="pulse-dot"></span>
+          <span class="text-muted">Kunci Aktif:</span>
+          <select id="header-key-select" title="Pilih Paket Kunci Jawaban Aktif"></select>
+        </div>
+      </div>
+
+      <nav class="tabs-nav" id="tabs-nav">
+        <button class="tab-btn active" data-tab="camera">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+            <circle cx="12" cy="13" r="3"/>
+          </svg>
+          1. Pindai Kamera (OMR)
+        </button>
+        <button class="tab-btn" data-tab="manual">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+          </svg>
+          2. Input Manual
+        </button>
+        <button class="tab-btn" data-tab="keys">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+          </svg>
+          3. Kunci Jawaban (25)
+        </button>
+        <button class="tab-btn" data-tab="recap">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          4. Rekap & Analisis
+          <span class="badge" id="recap-badge">0</span>
+        </button>
+        <button class="tab-btn" data-tab="print">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          5. Cetak LJK (Format 40)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       KONTEN UTAMA
+       ========================================================= -->
+  <main>
+    <div class="container">
+
+      <!-- =====================================================
+           TAB 1: PINDAI KAMERA (OMR)
+           ===================================================== -->
+      <section id="tab-camera" class="tab-panel active no-print">
+        <div class="grid-2-cam">
+          <!-- Kolom Kiri: Viewfinder Kamera -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Pemindai Kamera OMR (Format LJK 40 Nomor)</h2>
+                <p class="card-desc">Sejajarkan 4 kotak sudut LJK. Sistem otomatis hanya menilai No. 1–25.</p>
+              </div>
+              <div class="flex-row">
+                <button id="btn-toggle-cam" class="btn btn-primary btn-sm">Nyalakan Kamera</button>
+                <button id="btn-switch-cam" class="btn btn-secondary btn-sm" disabled>Ganti Kamera</button>
+              </div>
+            </div>
+
+            <div class="camera-stage">
+              <video id="cam-video" autoplay playsinline muted class="hidden"></video>
+              <canvas id="scan-canvas" class="hidden"></canvas>
+
+              <div id="cam-placeholder" class="camera-placeholder">
+                <svg width="48" height="48" fill="none" stroke="#64748b" stroke-width="1.5" viewBox="0 0 24 24" style="margin-bottom:8px;">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <circle cx="12" cy="13" r="3"/>
+                </svg>
+                <p style="color:#e2e8f0;font-weight:600;font-size:14px;">Kamera Belum Aktif</p>
+                <p class="text-xs mt-2">Klik <strong>Nyalakan Kamera</strong> atau gunakan tombol <strong>Unggah / Ambil Foto</strong> di bawah.</p>
+              </div>
+
+              <!-- Overlay Presisi LJK 40 Nomor (Aktif 1-20 & 21-25, Abaikan 26-40) -->
+              <div id="cam-overlay" class="camera-overlay hidden">
+                <div class="omr-frame">
+                  <div class="omr-corner omr-tl"></div>
+                  <div class="omr-corner omr-tr"></div>
+                  <div class="omr-corner omr-bl"></div>
+                  <div class="omr-corner omr-br"></div>
+                  <div class="omr-midline"></div>
+
+                  <div class="omr-tag" style="top:6px;left:10px;">AKTIF 1–20</div>
+                  <div class="omr-active-21-25">
+                    <div class="omr-tag" style="top:3px;right:4px;">AKTIF 21–25</div>
+                  </div>
+                  <div class="omr-ignored-zone">
+                    <div class="omr-ignored-label">NO. 26–40<br>DIABAIKAN</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-body" style="background:#f8fafc;border-top:1px solid var(--border);">
+              <div class="flex-row mb-3">
+                <button id="btn-capture" class="btn btn-success" style="flex:1;min-width:140px;" disabled>
+                  Pindai Sekarang
+                </button>
+                <label class="btn btn-outline" style="flex:1;min-width:140px;">
+                  Unggah / Ambil Foto
+                  <input type="file" id="input-photo" accept="image/*" capture="environment" class="hidden" />
+                </label>
+                <button id="btn-retake" class="btn btn-warning-soft hidden">Ulangi</button>
+              </div>
+
+              <!-- Slider Kalibrasi Threshold -->
+              <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;">
+                <div class="flex-between text-xs mb-2">
+                  <span class="font-bold">Kalibrasi Sensitivitas Bulatan (Threshold)</span>
+                  <span id="threshold-label" class="badge" style="background:var(--primary-soft);color:var(--primary);">18%</span>
+                </div>
+                <input type="range" id="threshold-slider" min="5" max="45" value="18" style="width:100%;accent-color:var(--primary);cursor:pointer;" />
+                <div class="flex-between" style="font-size:11px;color:var(--text-muted);margin-top:4px;">
+                  <span>Sensitif (Pensil Tipis)</span>
+                  <span>Ketat (Pulpen / Spidol Gelap)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Verifikasi & Simpan -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Hasil Pindai (No. 1–25)</h3>
+              <span id="scan-status" class="badge">Menunggu Pindai</span>
+            </div>
+            <div class="card-body">
+              <div class="grid-2 mb-3">
+                <div>
+                  <label class="form-label">Nama Siswa *</label>
+                  <input type="text" id="scan-name" class="form-input" placeholder="Contoh: Ahmad Fauzi" />
+                </div>
+                <div>
+                  <label class="form-label">Kelas / No. Peserta</label>
+                  <input type="text" id="scan-class" class="form-input" placeholder="Contoh: IX-A / 012" />
+                </div>
+              </div>
+
+              <div class="grid-4 mb-4">
+                <div class="stat-mini stat-correct">
+                  <div class="stat-mini-label">Benar</div>
+                  <div class="stat-mini-val" id="scan-correct">0</div>
+                </div>
+                <div class="stat-mini stat-wrong">
+                  <div class="stat-mini-label">Salah</div>
+                  <div class="stat-mini-val" id="scan-wrong">0</div>
+                </div>
+                <div class="stat-mini stat-blank">
+                  <div class="stat-mini-label">Kosong</div>
+                  <div class="stat-mini-val" id="scan-blank">25</div>
+                </div>
+                <div class="stat-mini stat-score">
+                  <div class="stat-mini-label">Nilai</div>
+                  <div class="stat-mini-val" id="scan-score">0</div>
+                </div>
+              </div>
+
+              <div class="flex-between mb-2">
+                <span class="text-xs font-bold text-muted">Koreksi Cepat (Klik Opsi A–E)</span>
+                <button id="btn-scan-reset" class="btn btn-sm btn-danger-soft">Reset</button>
+              </div>
+
+              <div id="scan-grid" style="max-height:330px;overflow-y:auto;padding-right:4px;" class="mb-4"></div>
+
+              <button id="btn-scan-save" class="btn btn-primary btn-lg btn-block">Simpan Nilai ke Rekap</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 2: INPUT MANUAL (TANPA KAMERA)
+           ===================================================== -->
+      <section id="tab-manual" class="tab-panel no-print">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Input Manual Cepat — 25 Soal (Tanpa Kamera)</h2>
+              <p class="card-desc">Ketik 25 huruf jawaban beruntun (A–E, atau '-' / spasi untuk kosong). Skor dihitung real-time (1 benar = 4 poin pada Skala 100).</p>
+            </div>
+            <button id="btn-manual-clear" class="btn btn-secondary btn-sm">Bersihkan Form</button>
+          </div>
+          <div class="card-body">
+            <div class="grid-2 mb-4">
+              <div>
+                <label class="form-label">Nama Siswa *</label>
+                <input type="text" id="manual-name" class="form-input" placeholder="Ketik nama siswa..." />
+              </div>
+              <div>
+                <label class="form-label">Kelas / No. Peserta (Opsional)</label>
+                <input type="text" id="manual-class" class="form-input" placeholder="Contoh: XI IPA 2" />
+              </div>
+            </div>
+
+            <div class="grid-4 mb-4">
+              <div class="stat-mini stat-correct">
+                <div class="stat-mini-label">Benar</div>
+                <div class="stat-mini-val" id="manual-correct">0</div>
+              </div>
+              <div class="stat-mini stat-wrong">
+                <div class="stat-mini-label">Salah</div>
+                <div class="stat-mini-val" id="manual-wrong">0</div>
+              </div>
+              <div class="stat-mini stat-blank">
+                <div class="stat-mini-label">Kosong</div>
+                <div class="stat-mini-val" id="manual-blank">25</div>
+              </div>
+              <div class="stat-mini stat-score">
+                <div class="stat-mini-label">Nilai</div>
+                <div class="stat-mini-val" id="manual-score">0</div>
+              </div>
+            </div>
+
+            <div class="quick-input-box mb-4">
+              <div class="flex-between mb-2">
+                <label for="manual-quick-input" class="text-xs font-bold" style="color:#312e81;">Ketik Cepat 25 Jawaban (A–E, '-' atau Spasi)</label>
+                <span id="manual-counter" class="badge" style="background:#e0e7ff;color:#3730a3;">0 / 25</span>
+              </div>
+              <input type="text" id="manual-quick-input" maxlength="25" autocomplete="off" spellcheck="false" class="quick-input-field" placeholder="ABCDEABCDE..." />
+              <p class="text-xs text-muted mt-2">Tips: Tekan <strong>Enter</strong> setelah selesai mengetik untuk langsung menyimpan & lanjut ke siswa berikutnya.</p>
+            </div>
+
+            <div class="flex-between mb-2">
+              <span class="text-xs font-bold">Pratinjau & Edit Per Nomor (1–25)</span>
+              <div class="flex-row text-xs">
+                <span style="color:#047857;font-weight:600;">● Benar</span>
+                <span style="color:#be123c;font-weight:600;">● Salah</span>
+                <span style="color:#b45309;font-weight:600;">● Kosong</span>
+              </div>
+            </div>
+
+            <div id="manual-grid" class="mb-4"></div>
+
+            <div style="display:flex;justify-content:flex-end;">
+              <button id="btn-manual-save" class="btn btn-primary btn-lg">Simpan & Lanjut Siswa Berikutnya</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 3: KUNCI JAWABAN (25 SOAL)
+           ===================================================== -->
+      <section id="tab-keys" class="tab-panel no-print">
+        <div class="grid-2-keys">
+          <!-- Daftar Paket Kunci -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Paket Kunci Jawaban</h2>
+              <button id="btn-new-key" class="btn btn-primary btn-sm">+ Baru</button>
+            </div>
+            <div class="card-body" id="keys-list" style="display:flex;flex-direction:column;gap:8px;max-height:480px;overflow-y:auto;"></div>
+          </div>
+
+          <!-- Editor Kunci Jawaban -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Edit Kunci Jawaban (25 Soal)</h2>
+                <p class="card-desc">Tersimpan otomatis di perangkat (localStorage).</p>
+              </div>
+              <div class="flex-row">
+                <button id="btn-key-random" class="btn btn-secondary btn-sm">Isi Acak</button>
+                <button id="btn-key-clear" class="btn btn-danger-soft btn-sm">Kosongkan</button>
+                <button id="btn-key-delete" class="btn btn-danger btn-sm">Hapus Paket</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="grid-2 mb-3">
+                <div>
+                  <label class="form-label">Nama Ujian / Mata Pelajaran</label>
+                  <input type="text" id="key-name" class="form-input" placeholder="Contoh: UH IPA Bab 3" />
+                </div>
+                <div>
+                  <label class="form-label">Sistem Penilaian</label>
+                  <select id="key-score-mode" class="form-select">
+                    <option value="scale100">Skala 100 Otomatis ((Benar / 25) × 100)</option>
+                    <option value="custom">Bobot Kustom (Benar / Salah / Kosong)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="custom-weights-box" class="grid-3 mb-3 hidden" style="background:var(--surface-alt);padding:12px;border-radius:12px;border:1px solid var(--border);">
+                <div>
+                  <label class="form-label" style="color:#047857;">Poin Benar</label>
+                  <input type="number" step="0.5" id="key-pt-correct" class="form-input" value="4" />
+                </div>
+                <div>
+                  <label class="form-label" style="color:#be123c;">Poin Salah</label>
+                  <input type="number" step="0.5" id="key-pt-wrong" class="form-input" value="0" />
+                </div>
+                <div>
+                  <label class="form-label" style="color:#b45309;">Poin Kosong</label>
+                  <input type="number" step="0.5" id="key-pt-blank" class="form-input" value="0" />
+                </div>
+              </div>
+
+              <div class="quick-input-box mb-4" style="background:#f8fafc;border-color:var(--border-strong);">
+                <div class="flex-between mb-2">
+                  <label for="key-quick-input" class="text-xs font-bold">Ketik Cepat 25 Kunci Jawaban (A–E)</label>
+                  <span id="key-counter" class="badge">0 / 25</span>
+                </div>
+                <input type="text" id="key-quick-input" maxlength="25" autocomplete="off" spellcheck="false" class="quick-input-field" style="border-color:var(--border-strong);font-size:15px;" placeholder="Ketik 25 huruf beruntun..." />
+              </div>
+
+              <div id="key-grid" class="mb-4"></div>
+
+              <div style="display:flex;justify-content:flex-end;">
+                <button id="btn-key-save" class="btn btn-primary btn-lg">Simpan Kunci Jawaban</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 4: REKAP & ANALISIS
+           ===================================================== -->
+      <section id="tab-recap" class="tab-panel no-print">
+        <div class="grid-4 mb-4">
+          <div class="card"><div class="card-body">
+            <div class="text-xs font-bold text-muted">Jumlah Peserta</div>
+            <div id="stat-total" style="font-size:26px;font-weight:800;margin-top:4px;">0</div>
+          </div></div>
+          <div class="card"><div class="card-body">
+            <div class="text-xs font-bold text-muted">Rata-rata Nilai</div>
+            <div id="stat-avg" style="font-size:26px;font-weight:800;color:var(--primary);margin-top:4px;">0</div>
+          </div></div>
+          <div class="card"><div class="card-body">
+            <div class="text-xs font-bold text-muted">Nilai Tertinggi</div>
+            <div id="stat-max" style="font-size:26px;font-weight:800;color:var(--success);margin-top:4px;">0</div>
+          </div></div>
+          <div class="card"><div class="card-body">
+            <div class="text-xs font-bold text-muted">Nilai Terendah</div>
+            <div id="stat-min" style="font-size:26px;font-weight:800;color:var(--danger);margin-top:4px;">0</div>
+          </div></div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-header">
+            <div class="flex-row">
+              <select id="recap-filter-key" class="form-select" style="width:auto;min-width:180px;"></select>
+              <input type="text" id="recap-search" class="form-input" style="width:auto;min-width:180px;" placeholder="Cari nama / kelas..." />
+            </div>
+            <div class="flex-row">
+              <button id="btn-export-csv" class="btn btn-success btn-sm">Ekspor CSV (Excel)</button>
+              <button id="btn-clear-recap" class="btn btn-danger-soft btn-sm">Hapus Semua</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="recap-table">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Siswa</th>
+                  <th>Kelas</th>
+                  <th style="text-align:center;">Benar</th>
+                  <th style="text-align:center;">Salah</th>
+                  <th style="text-align:center;">Kosong</th>
+                  <th style="text-align:center;">Nilai Akhir</th>
+                  <th>Metode</th>
+                  <th>Waktu</th>
+                  <th style="text-align:right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="recap-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Analisis Butir Soal (No. 1–25)</h3>
+              <p class="card-desc">Persentase peserta yang menjawab benar pada setiap nomor soal.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="analysis-grid" class="analysis-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 5: CETAK LJK (FORMAT 40 NOMOR)
+           ===================================================== -->
+      <section id="tab-print" class="tab-panel">
+        <div class="card mb-4 no-print">
+          <div class="card-body flex-between">
+            <div>
+              <h2 class="card-title">Template LJK A4 — Format 40 Nomor</h2>
+              <p class="card-desc">Proporsi 100% sinkron dengan bingkai kamera. Pilih mode tampilan nomor 26–40 sebelum mencetak.</p>
+            </div>
+            <div class="flex-row">
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                <input type="checkbox" id="toggle-mark-unused" checked style="margin-right:6px;accent-color:var(--primary);" />
+                Tandai No. 26–40 (Tidak Digunakan)
+              </label>
+              <button onclick="window.print()" class="btn btn-primary">Cetak LJK (A4)</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="print-area" class="show-unused-mark">
+          <div class="ljk-header">
+            <h1 style="font-size:18px;font-weight:800;letter-spacing:0.04em;">LEMBAR JAWABAN KOMPUTER (LJK)</h1>
+            <p style="font-size:11px;color:#475569;margin-top:2px;">Format 40 Nomor (Ujian 25 Soal) • Hitamkan bulatan penuh dengan pensil 2B / pulpen hitam.</p>
+          </div>
+
+          <div class="ljk-meta">
+            <div class="ljk-meta-row"><span class="lbl">NAMA SISWA</span><span class="line"></span></div>
+            <div class="ljk-meta-row"><span class="lbl">MATA PELAJARAN</span><span class="line"></span></div>
+            <div class="ljk-meta-row"><span class="lbl">KELAS</span><span class="line"></span></div>
+            <div class="ljk-meta-row"><span class="lbl">TANGGAL</span><span class="line"></span></div>
+            <div class="ljk-meta-row"><span class="lbl">NO. PESERTA</span><span class="line"></span></div>
+          </div>
+
+          <div class="ljk-omr-box">
+            <div class="ljk-marker m-tl"></div>
+            <div class="ljk-marker m-tr"></div>
+            <div class="ljk-marker m-bl"></div>
+            <div class="ljk-marker m-br"></div>
+
+            <div class="ljk-columns" id="print-ljk-grid"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================
+       MODAL KONFIRMASI & TOAST
+       ========================================================= -->
+  <div id="confirm-modal" class="modal-backdrop no-print">
+    <div class="modal-box">
+      <h3 id="confirm-title" class="card-title">Konfirmasi</h3>
+      <p id="confirm-msg" class="text-xs text-muted mt-2" style="font-size:13px;"></p>
+      <div class="flex-row mt-4" style="justify-content:flex-end;">
+        <button id="confirm-cancel" class="btn btn-secondary btn-sm">Batal</button>
+        <button id="confirm-ok" class="btn btn-danger btn-sm">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="no-print"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT APLIKASI (100% OFFLINE)
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const TOTAL_Q = 25;
+      const OPTIONS = ['A', 'B', 'C', 'D', 'E'];
+      const STORE_KEYS = 'ljk25_keys_v1';
+      const STORE_ACTIVE = 'ljk25_active_key_v1';
+      const STORE_RESULTS = 'ljk25_results_v1';
+
+      let answerKeys = [];
+      let activeKeyId = null;
+      let results = [];
+
+      let scanAnswers = new Array(TOTAL_Q).fill('');
+      let manualAnswers = new Array(TOTAL_Q).fill('');
+      let editingKeyAnswers = new Array(TOTAL_Q).fill('');
+
+      let cameraStream = null;
+      let facingMode = 'environment';
+      let lastImageCanvas = null;
+
+      // =======================================================
+      // TOAST & MODAL KONFIRMASI
+      // =======================================================
+      function showToast(msg, type = 'success') {
+        const colors = { success: '#10b981', error: '#f43f5e', warning: '#f59e0b', info: '#334155' };
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.style.background = colors[type] || colors.info;
+        el.textContent = msg;
+        document.getElementById('toast-container').appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s';
+          setTimeout(() => el.remove(), 250);
+        }, 2600);
+      }
+
+      let confirmCb = null;
+      function openConfirm(title, msg, onOk) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-msg').textContent = msg;
+        confirmCb = onOk;
+        document.getElementById('confirm-modal').classList.add('open');
+      }
+      function closeConfirm() {
+        document.getElementById('confirm-modal').classList.remove('open');
+        confirmCb = null;
+      }
+      document.getElementById('confirm-cancel').addEventListener('click', closeConfirm);
+      document.getElementById('confirm-ok').addEventListener('click', () => {
+        if (confirmCb) confirmCb();
+        closeConfirm();
+      });
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      // =======================================================
+      // STORAGE & EVALUASI NILAI
+      // =======================================================
+      function loadStorage() {
+        try {
+          const savedKeys = JSON.parse(localStorage.getItem(STORE_KEYS));
+          if (Array.isArray(savedKeys) && savedKeys.length > 0) {
+            answerKeys = savedKeys;
+          } else {
+            answerKeys = [{
+              id: 'key_' + Date.now(),
+              name: 'Contoh Ujian 25 Soal (Matematika)',
+              answers: 'ABCDEABCDEABCDEABCDEABCDE'.split(''),
+              scoreMode: 'scale100',
+              ptCorrect: 4,
+              ptWrong: 0,
+              ptBlank: 0
+            }];
+            saveKeys();
+          }
+          const savedActive = localStorage.getItem(STORE_ACTIVE);
+          activeKeyId = answerKeys.some(k => k.id === savedActive) ? savedActive : answerKeys[0].id;
+
+          const savedRes = JSON.parse(localStorage.getItem(STORE_RESULTS));
+          results = Array.isArray(savedRes) ? savedRes : [];
+        } catch (e) {
+          answerKeys = [];
+          results = [];
+        }
+      }
+
+      function saveKeys() {
+        localStorage.setItem(STORE_KEYS, JSON.stringify(answerKeys));
+        localStorage.setItem(STORE_ACTIVE, activeKeyId);
+      }
+
+      function saveResults() {
+        localStorage.setItem(STORE_RESULTS, JSON.stringify(results));
+      }
+
+      function getActiveKey() {
+        return answerKeys.find(k => k.id === activeKeyId) || answerKeys[0];
+      }
+
+      function evaluate(ansArr, keyObj) {
+        let correct = 0, wrong = 0, blank = 0;
+        const keyArr = keyObj ? keyObj.answers : [];
+        for (let i = 0; i < TOTAL_Q; i++) {
+          const a = (ansArr[i] || '').toUpperCase();
+          const k = (keyArr[i] || '').toUpperCase();
+          if (!a || !OPTIONS.includes(a)) blank++;
+          else if (k && a === k) correct++;
+          else wrong++;
+        }
+        let score = 0;
+        if (keyObj && keyObj.scoreMode === 'custom') {
+          score = (correct * (parseFloat(keyObj.ptCorrect) || 0)) +
+                  (wrong * (parseFloat(keyObj.ptWrong) || 0)) +
+                  (blank * (parseFloat(keyObj.ptBlank) || 0));
+        } else {
+          score = (correct / TOTAL_Q) * 100;
+        }
+        score = Math.round(score * 100) / 100;
+        return { correct, wrong, blank, score };
+      }
+
+      // =======================================================
+      // NAVIGASI TAB & HEADER KEY SELECT
+      // =======================================================
+      function switchTab(name) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+        if (name === 'camera') { renderScanGrid(); updateScanStats(); }
+        if (name === 'manual') { renderManualGrid(); updateManualStats(); }
+        if (name === 'keys') { renderKeysList(); loadKeyEditor(getActiveKey()); }
+        if (name === 'recap') { renderRecap(); }
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      function renderHeaderKeySelect() {
+        const sel = document.getElementById('header-key-select');
+        sel.innerHTML = answerKeys.map(k =>
+          `<option value="${k.id}" ${k.id === activeKeyId ? 'selected' : ''}>${escapeHtml(k.name)}</option>`
+        ).join('');
+      }
+
+      document.getElementById('header-key-select').addEventListener('change', (e) => {
+        activeKeyId = e.target.value;
+        saveKeys();
+        renderScanGrid(); updateScanStats();
+        renderManualGrid(); updateManualStats();
+        renderKeysList(); loadKeyEditor(getActiveKey());
+        showToast('Kunci jawaban aktif diganti', 'info');
+      });
+
+      // =======================================================
+      // BUILDER GRID 25 SOAL (KOLOM 1: 1-20, KOLOM 2: 21-25)
+      // =======================================================
+      function buildGrid25(ansArr, keyArr, prefix, compareKey = true) {
+        const renderRow = (idx) => {
+          const val = (ansArr[idx] || '').toUpperCase();
+          const key = keyArr ? (keyArr[idx] || '').toUpperCase() : '';
+          let rowCls = 'ans-row';
+          if (compareKey) {
+            if (!val) rowCls += ' is-blank';
+            else if (key && val === key) rowCls += ' is-correct';
+            else rowCls += ' is-wrong';
+          }
+          const btns = OPTIONS.map(opt => {
+            let cls = 'opt-btn';
+            if (val === opt) {
+              if (!compareKey) cls += ' selected-key';
+              else if (key && opt === key) cls += ' selected-correct';
+              else cls += ' selected-wrong';
+            } else if (compareKey && key === opt && val && val !== key) {
+              cls += ' hint-correct';
+            }
+            return `<button type="button" class="${cls}" data-prefix="${prefix}" data-idx="${idx}" data-opt="${opt}">${opt}</button>`;
+          }).join('');
+
+          return `<div class="${rowCls}"><span class="ans-num">${idx + 1}.</span><div class="ans-opts">${btns}</div></div>`;
+        };
+
+        let col1 = '<div class="ans-col">';
+        for (let i = 0; i < 20; i++) col1 += renderRow(i);
+        col1 += '</div>';
+
+        let col2 = '<div class="ans-col">';
+        for (let i = 20; i < 25; i++) col2 += renderRow(i);
+        col2 += '<div class="ignored-info-box"><strong>No. 26–40 Diabaikan</strong><br>Format LJK 40 nomor hanya menilai 25 soal pertama.</div>';
+        col2 += '</div>';
+
+        return `<div class="answers-2col">${col1}${col2}</div>`;
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.opt-btn');
+        if (!btn) return;
+        const prefix = btn.dataset.prefix;
+        const idx = parseInt(btn.dataset.idx, 10);
+        const opt = btn.dataset.opt;
+
+        if (prefix === 'scan') {
+          scanAnswers[idx] = scanAnswers[idx] === opt ? '' : opt;
+          renderScanGrid(); updateScanStats();
+        } else if (prefix === 'manual') {
+          manualAnswers[idx] = manualAnswers[idx] === opt ? '' : opt;
+          syncManualQuickInput();
+          renderManualGrid(); updateManualStats();
+        } else if (prefix === 'key') {
+          editingKeyAnswers[idx] = editingKeyAnswers[idx] === opt ? '' : opt;
+          syncKeyQuickInput();
+          renderKeyGrid();
+        }
+      });
+
+      // =======================================================
+      // TAB 1: KAMERA & PEMROSESAN OMR (FORMAT 40 -> BACA 1-25)
+      // =======================================================
+      const videoEl = document.getElementById('cam-video');
+      const canvasEl = document.getElementById('scan-canvas');
+      const placeholderEl = document.getElementById('cam-placeholder');
+      const overlayEl = document.getElementById('cam-overlay');
+      const btnToggleCam = document.getElementById('btn-toggle-cam');
+      const btnSwitchCam = document.getElementById('btn-switch-cam');
+      const btnCapture = document.getElementById('btn-capture');
+      const btnRetake = document.getElementById('btn-retake');
+      const thresholdSlider = document.getElementById('threshold-slider');
+      const thresholdLabel = document.getElementById('threshold-label');
+
+      async function startCamera() {
+        try {
+          stopCamera();
+          cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: facingMode }, width: { ideal: 1280 }, height: { ideal: 1600 } },
+            audio: false
+          });
+          videoEl.srcObject = cameraStream;
+          videoEl.classList.remove('hidden');
+          overlayEl.classList.remove('hidden');
+          placeholderEl.classList.add('hidden');
+          canvasEl.classList.add('hidden');
+          btnRetake.classList.add('hidden');
+          btnToggleCam.textContent = 'Matikan Kamera';
+          btnSwitchCam.disabled = false;
+          btnCapture.disabled = false;
+        } catch (err) {
+          showToast('Kamera tidak tersedia. Gunakan Unggah / Ambil Foto.', 'error');
+        }
+      }
+
+      function stopCamera() {
+        if (cameraStream) {
+          cameraStream.getTracks().forEach(t => t.stop());
+          cameraStream = null;
+        }
+        videoEl.srcObject = null;
+        videoEl.classList.add('hidden');
+        overlayEl.classList.add('hidden');
+        if (canvasEl.classList.contains('hidden')) placeholderEl.classList.remove('hidden');
+        btnToggleCam.textContent = 'Nyalakan Kamera';
+        btnSwitchCam.disabled = true;
+        btnCapture.disabled = true;
+      }
+
+      btnToggleCam.addEventListener('click', () => cameraStream ? stopCamera() : startCamera());
+      btnSwitchCam.addEventListener('click', () => {
+        facingMode = facingMode === 'environment' ? 'user' : 'environment';
+        startCamera();
+      });
+
+      btnCapture.addEventListener('click', () => {
+        if (!cameraStream || !videoEl.videoWidth) return;
+        const off = document.createElement('canvas');
+        off.width = videoEl.videoWidth;
+        off.height = videoEl.videoHeight;
+        off.getContext('2d').drawImage(videoEl, 0, 0, off.width, off.height);
+        lastImageCanvas = off;
+        processOMR(off, true);
+      });
+
+      document.getElementById('input-photo').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const off = document.createElement('canvas');
+            const maxDim = 1200;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              const s = maxDim / Math.max(w, h);
+              w = Math.round(w * s); h = Math.round(h * s);
+            }
+            off.width = w; off.height = h;
+            off.getContext('2d').drawImage(img, 0, 0, w, h);
+            stopCamera();
+            lastImageCanvas = off;
+            processOMR(off, false);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      btnRetake.addEventListener('click', () => {
+        canvasEl.classList.add('hidden');
+        btnRetake.classList.add('hidden');
+        if (cameraStream) {
+          videoEl.classList.remove('hidden');
+          overlayEl.classList.remove('hidden');
+        } else {
+          placeholderEl.classList.remove('hidden');
+        }
+      });
+
+      thresholdSlider.addEventListener('input', (e) => {
+        thresholdLabel.textContent = e.target.value + '%';
+        if (lastImageCanvas && !canvasEl.classList.contains('hidden')) {
+          processOMR(lastImageCanvas, false);
+        }
+      });
+
+      function processOMR(srcCanvas, fromLive) {
+        const w = srcCanvas.width, h = srcCanvas.height;
+        const roiX = fromLive ? Math.round(w * 0.08) : Math.round(w * 0.05);
+        const roiY = fromLive ? Math.round(h * 0.07) : Math.round(h * 0.05);
+        const roiW = fromLive ? Math.round(w * 0.84) : Math.round(w * 0.90);
+        const roiH = fromLive ? Math.round(h * 0.86) : Math.round(h * 0.90);
+
+        canvasEl.width = roiW;
+        canvasEl.height = roiH;
+        const ctx = canvasEl.getContext('2d');
+        ctx.drawImage(srcCanvas, roiX, roiY, roiW, roiH, 0, 0, roiW, roiH);
+
+        const data = ctx.getImageData(0, 0, roiW, roiH).data;
+
+        function getDarkness(cx, cy, r) {
+          let sum = 0, cnt = 0;
+          const x0 = Math.max(0, Math.floor(cx - r)), x1 = Math.min(roiW - 1, Math.ceil(cx + r));
+          const y0 = Math.max(0, Math.floor(cy - r)), y1 = Math.min(roiH - 1, Math.ceil(cy + r));
+          for (let y = y0; y <= y1; y++) {
+            for (let x = x0; x <= x1; x++) {
+              const i = (y * roiW + x) * 4;
+              const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
+              sum += (1 - lum);
+              cnt++;
+            }
+          }
+          return cnt ? sum / cnt : 0;
+        }
+
+        const threshold = parseInt(thresholdSlider.value, 10) / 100;
+        const keyObj = getActiveKey();
+        const detected = new Array(TOTAL_Q).fill('');
+        const r = Math.max(4, Math.round(Math.min(roiW, roiH) * 0.012));
+
+        // Geometri presisi 2 kolom x 20 baris (format 40 nomor)
+        for (let col = 0; col < 2; col++) {
+          const colStartX = col === 0 ? roiW * 0.12 : roiW * 0.58;
+          const colWidth = roiW * 0.34;
+          const stepX = colWidth / 4;
+
+          for (let row = 0; row < 20; row++) {
+            const qIdx = col * 20 + row;
+            const cy = roiH * (0.07 + (row / 19) * 0.86);
+
+            // Nomor 26-40 diabaikan (tandai abu-abu halus pada pratinjau)
+            if (qIdx >= TOTAL_Q) {
+              ctx.beginPath();
+              ctx.arc(colStartX - stepX * 0.45, cy, 3, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(148, 163, 184, 0.7)';
+              ctx.fill();
+              continue;
+            }
+
+            const scores = OPTIONS.map((opt, oi) => {
+              const cx = colStartX + oi * stepX;
+              return { opt, cx, cy, darkness: getDarkness(cx, cy, r) };
+            });
+
+            const sorted = [...scores].sort((a, b) => b.darkness - a.darkness);
+            const top1 = sorted[0], top2 = sorted[1];
+            const avgRest = (sorted[1].darkness + sorted[2].darkness + sorted[3].darkness + sorted[4].darkness) / 4;
+
+            if ((top1.darkness - avgRest) >= threshold * 0.45 && top1.darkness > 0.22 && (top1.darkness - top2.darkness) > 0.03) {
+              detected[qIdx] = top1.opt;
+            }
+
+            const keyOpt = keyObj ? keyObj.answers[qIdx] : '';
+            if (detected[qIdx]) {
+              const ok = keyOpt && detected[qIdx] === keyOpt;
+              ctx.beginPath();
+              ctx.arc(top1.cx, top1.cy, r * 1.45, 0, Math.PI * 2);
+              ctx.lineWidth = 3;
+              ctx.strokeStyle = ok ? '#10b981' : '#f43f5e';
+              ctx.stroke();
+            } else {
+              ctx.beginPath();
+              ctx.arc(colStartX - stepX * 0.45, cy, 4, 0, Math.PI * 2);
+              ctx.fillStyle = '#f59e0b';
+              ctx.fill();
+            }
+          }
+        }
+
+        scanAnswers = detected;
+        videoEl.classList.add('hidden');
+        overlayEl.classList.add('hidden');
+        placeholderEl.classList.add('hidden');
+        canvasEl.classList.remove('hidden');
+        btnRetake.classList.remove('hidden');
+
+        const statusEl = document.getElementById('scan-status');
+        statusEl.textContent = 'Terpindai (25 Soal)';
+        statusEl.style.background = '#d1fae5';
+        statusEl.style.color = '#065f46';
+
+        renderScanGrid();
+        updateScanStats();
+        showToast('Pindai selesai! Periksa hasil lalu klik Simpan Nilai.', 'success');
+      }
+
+      function renderScanGrid() {
+        document.getElementById('scan-grid').innerHTML = buildGrid25(scanAnswers, getActiveKey().answers, 'scan', true);
+      }
+
+      function updateScanStats() {
+        const s = evaluate(scanAnswers, getActiveKey());
+        document.getElementById('scan-correct').textContent = s.correct;
+        document.getElementById('scan-wrong').textContent = s.wrong;
+        document.getElementById('scan-blank').textContent = s.blank;
+        document.getElementById('scan-score').textContent = s.score;
+      }
+
+      document.getElementById('btn-scan-reset').addEventListener('click', () => {
+        scanAnswers = new Array(TOTAL_Q).fill('');
+        renderScanGrid(); updateScanStats();
+      });
+
+      document.getElementById('btn-scan-save').addEventListener('click', () => {
+        const name = document.getElementById('scan-name').value.trim();
+        const cls = document.getElementById('scan-class').value.trim() || '-';
+        if (!name) {
+          showToast('Mohon isi Nama Siswa terlebih dahulu.', 'warning');
+          document.getElementById('scan-name').focus();
+          return;
+        }
+        addResult(name, cls, [...scanAnswers], 'Kamera');
+        document.getElementById('scan-name').value = '';
+        scanAnswers = new Array(TOTAL_Q).fill('');
+        renderScanGrid(); updateScanStats();
+        showToast(`Nilai ${name} berhasil disimpan!`, 'success');
+      });
+
+      // =======================================================
+      // TAB 2: INPUT MANUAL CEPAT (25 KARAKTER)
+      // =======================================================
+      const manualInput = document.getElementById('manual-quick-input');
+      const manualCounter = document.getElementById('manual-counter');
+
+      function syncManualQuickInput() {
+        let last = -1;
+        for (let i = TOTAL_Q - 1; i >= 0; i--) { if (manualAnswers[i]) { last = i; break; } }
+        let str = '';
+        for (let i = 0; i <= last; i++) str += manualAnswers[i] || '-';
+        manualInput.value = str;
+        manualCounter.textContent = `${str.length} / ${TOTAL_Q}`;
+      }
+
+      manualInput.addEventListener('input', (e) => {
+        let raw = e.target.value.toUpperCase().replace(/\s/g, '-').replace(/[^A-E\-]/g, '');
+        if (raw.length > TOTAL_Q) raw = raw.slice(0, TOTAL_Q);
+        e.target.value = raw;
+        manualAnswers = new Array(TOTAL_Q).fill('');
+        for (let i = 0; i < raw.length; i++) manualAnswers[i] = OPTIONS.includes(raw[i]) ? raw[i] : '';
+        manualCounter.textContent = `${raw.length} / ${TOTAL_Q}`;
+        renderManualGrid(); updateManualStats();
+      });
+
+      manualInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('btn-manual-save').click();
+        }
+      });
+
+      function renderManualGrid() {
+        document.getElementById('manual-grid').innerHTML = buildGrid25(manualAnswers, getActiveKey().answers, 'manual', true);
+      }
+
+      function updateManualStats() {
+        const s = evaluate(manualAnswers, getActiveKey());
+        document.getElementById('manual-correct').textContent = s.correct;
+        document.getElementById('manual-wrong').textContent = s.wrong;
+        document.getElementById('manual-blank').textContent = s.blank;
+        document.getElementById('manual-score').textContent = s.score;
+      }
+
+      function resetManual() {
+        document.getElementById('manual-name').value = '';
+        manualAnswers = new Array(TOTAL_Q).fill('');
+        manualInput.value = '';
+        manualCounter.textContent = `0 / ${TOTAL_Q}`;
+        renderManualGrid(); updateManualStats();
+      }
+
+      document.getElementById('btn-manual-clear').addEventListener('click', resetManual);
+      document.getElementById('btn-manual-save').addEventListener('click', () => {
+        const nameEl = document.getElementById('manual-name');
+        const name = nameEl.value.trim();
+        const cls = document.getElementById('manual-class').value.trim() || '-';
+        if (!name) {
+          showToast('Mohon isi Nama Siswa terlebih dahulu.', 'warning');
+          nameEl.focus();
+          return;
+        }
+        addResult(name, cls, [...manualAnswers], 'Manual');
+        showToast(`Nilai ${name} berhasil disimpan!`, 'success');
+        resetManual();
+        nameEl.focus();
+      });
+
+      // =======================================================
+      // TAB 3: MANAJEMEN KUNCI JAWABAN (25 SOAL)
+      // =======================================================
+      const keyNameEl = document.getElementById('key-name');
+      const keyModeEl = document.getElementById('key-score-mode');
+      const weightsBox = document.getElementById('custom-weights-box');
+      const keyQuickEl = document.getElementById('key-quick-input');
+      const keyCounterEl = document.getElementById('key-counter');
+
+      function renderKeysList() {
+        const box = document.getElementById('keys-list');
+        box.innerHTML = answerKeys.map(k => {
+          const active = k.id === activeKeyId;
+          const filled = k.answers.filter(a => OPTIONS.includes(a)).length;
+          return `
+            <button type="button" data-kid="${k.id}" class="btn-select-key" style="text-align:left;padding:11px 12px;border-radius:12px;border:1px solid ${active ? 'var(--primary)' : 'var(--border)'};background:${active ? 'var(--primary-soft)' : '#fff'};cursor:pointer;width:100%;">
+              <div class="flex-between">
+                <span style="font-weight:700;font-size:13px;color:${active ? 'var(--primary)' : 'var(--text)'};">${escapeHtml(k.name)}</span>
+                ${active ? '<span class="badge" style="background:var(--primary);color:#fff;">Aktif</span>' : ''}
+              </div>
+              <div class="flex-between text-xs text-muted mt-2">
+                <span>Terisi: ${filled}/25</span>
+                <span>${k.scoreMode === 'custom' ? 'Bobot Kustom' : 'Skala 100'}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        box.querySelectorAll('.btn-select-key').forEach(b => {
+          b.addEventListener('click', () => {
+            activeKeyId = b.dataset.kid;
+            saveKeys();
+            renderHeaderKeySelect();
+            renderKeysList();
+            loadKeyEditor(getActiveKey());
+          });
+        });
+      }
+
+      function loadKeyEditor(k) {
+        if (!k) return;
+        keyNameEl.value = k.name;
+        keyModeEl.value = k.scoreMode || 'scale100';
+        weightsBox.classList.toggle('hidden', keyModeEl.value !== 'custom');
+        document.getElementById('key-pt-correct').value = k.ptCorrect ?? 4;
+        document.getElementById('key-pt-wrong').value = k.ptWrong ?? 0;
+        document.getElementById('key-pt-blank').value = k.ptBlank ?? 0;
+        editingKeyAnswers = [...k.answers].slice(0, TOTAL_Q);
+        while (editingKeyAnswers.length < TOTAL_Q) editingKeyAnswers.push('');
+        syncKeyQuickInput();
+        renderKeyGrid();
+      }
+
+      function syncKeyQuickInput() {
+        let last = -1;
+        for (let i = TOTAL_Q - 1; i >= 0; i--) { if (editingKeyAnswers[i]) { last = i; break; } }
+        let str = '';
+        for (let i = 0; i <= last; i++) str += editingKeyAnswers[i] || '-';
+        keyQuickEl.value = str;
+        const filled = editingKeyAnswers.filter(a => OPTIONS.includes(a)).length;
+        keyCounterEl.textContent = `${filled} / ${TOTAL_Q}`;
+      }
+
+      function renderKeyGrid() {
+        document.getElementById('key-grid').innerHTML = buildGrid25(editingKeyAnswers, null, 'key', false);
+      }
+
+      keyModeEl.addEventListener('change', () => weightsBox.classList.toggle('hidden', keyModeEl.value !== 'custom'));
+
+      keyQuickEl.addEventListener('input', (e) => {
+        let raw = e.target.value.toUpperCase().replace(/[^A-E\-]/g, '');
+        if (raw.length > TOTAL_Q) raw = raw.slice(0, TOTAL_Q);
+        e.target.value = raw;
+        editingKeyAnswers = new Array(TOTAL_Q).fill('');
+        for (let i = 0; i < raw.length; i++) editingKeyAnswers[i] = OPTIONS.includes(raw[i]) ? raw[i] : '';
+        const filled = editingKeyAnswers.filter(a => OPTIONS.includes(a)).length;
+        keyCounterEl.textContent = `${filled} / ${TOTAL_Q}`;
+        renderKeyGrid();
+      });
+
+      document.getElementById('btn-new-key').addEventListener('click', () => {
+        const nk = {
+          id: 'key_' + Date.now(),
+          name: `Paket Ujian 25 Soal #${answerKeys.length + 1}`,
+          answers: new Array(TOTAL_Q).fill(''),
+          scoreMode: 'scale100',
+          ptCorrect: 4,
+          ptWrong: 0,
+          ptBlank: 0
+        };
+        answerKeys.unshift(nk);
+        activeKeyId = nk.id;
+        saveKeys();
+        renderHeaderKeySelect(); renderKeysList(); loadKeyEditor(nk);
+        keyNameEl.focus();
+        showToast('Paket kunci jawaban baru dibuat.', 'info');
+      });
+
+      document.getElementById('btn-key-random').addEventListener('click', () => {
+        editingKeyAnswers = Array.from({ length: TOTAL_Q }, () => OPTIONS[Math.floor(Math.random() * 5)]);
+        syncKeyQuickInput(); renderKeyGrid();
+      });
+
+      document.getElementById('btn-key-clear').addEventListener('click', () => {
+        editingKeyAnswers = new Array(TOTAL_Q).fill('');
+        syncKeyQuickInput(); renderKeyGrid();
+      });
+
+      document.getElementById('btn-key-save').addEventListener('click', () => {
+        const k = getActiveKey();
+        const name = keyNameEl.value.trim();
+        if (!name) { showToast('Nama ujian tidak boleh kosong.', 'warning'); return; }
+        k.name = name;
+        k.scoreMode = keyModeEl.value;
+        k.ptCorrect = parseFloat(document.getElementById('key-pt-correct').value) || 0;
+        k.ptWrong = parseFloat(document.getElementById('key-pt-wrong').value) || 0;
+        k.ptBlank = parseFloat(document.getElementById('key-pt-blank').value) || 0;
+        k.answers = [...editingKeyAnswers];
+        saveKeys();
+        renderHeaderKeySelect(); renderKeysList();
+        showToast('Kunci jawaban berhasil disimpan!', 'success');
+      });
+
+      document.getElementById('btn-key-delete').addEventListener('click', () => {
+        if (answerKeys.length <= 1) { showToast('Minimal harus ada 1 paket kunci jawaban.', 'warning'); return; }
+        const k = getActiveKey();
+        openConfirm('Hapus Paket Kunci', `Yakin ingin menghapus "${k.name}"?`, () => {
+          answerKeys = answerKeys.filter(x => x.id !== k.id);
+          activeKeyId = answerKeys[0].id;
+          saveKeys();
+          renderHeaderKeySelect(); renderKeysList(); loadKeyEditor(getActiveKey());
+          showToast('Paket kunci dihapus.', 'info');
+        });
+      });
+
+      // =======================================================
+      // TAB 4: REKAP NILAI, ANALISIS BUTIR & EKSPOR CSV
+      // =======================================================
+      function addResult(studentName, studentClass, answers, method) {
+        const k = getActiveKey();
+        const s = evaluate(answers, k);
+        results.unshift({
+          id: 'res_' + Date.now(),
+          keyId: k.id,
+          keyName: k.name,
+          studentName,
+          studentClass,
+          answers,
+          correct: s.correct,
+          wrong: s.wrong,
+          blank: s.blank,
+          score: s.score,
+          method,
+          time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+        });
+        saveResults();
+        updateBadge();
+      }
+
+      function updateBadge() {
+        document.getElementById('recap-badge').textContent = results.length;
+      }
+
+      function getFilteredResults() {
+        const fk = document.getElementById('recap-filter-key').value;
+        const q = document.getElementById('recap-search').value.trim().toLowerCase();
+        return results.filter(r =>
+          (fk === 'ALL' || r.keyId === fk) &&
+          (!q || r.studentName.toLowerCase().includes(q) || r.studentClass.toLowerCase().includes(q))
+        );
+      }
+
+      function renderRecap() {
+        const sel = document.getElementById('recap-filter-key');
+        const cur = sel.value || 'ALL';
+        sel.innerHTML = '<option value="ALL">Semua Paket Ujian</option>' +
+          answerKeys.map(k => `<option value="${k.id}">${escapeHtml(k.name)}</option>`).join('');
+        if (Array.from(sel.options).some(o => o.value === cur)) sel.value = cur;
+
+        const list = getFilteredResults();
+        const cnt = list.length;
+        const scores = list.map(r => r.score);
+        document.getElementById('stat-total').textContent = cnt;
+        document.getElementById('stat-avg').textContent = cnt ? (scores.reduce((a, b) => a + b, 0) / cnt).toFixed(1) : '0';
+        document.getElementById('stat-max').textContent = cnt ? Math.max(...scores) : '0';
+        document.getElementById('stat-min').textContent = cnt ? Math.min(...scores) : '0';
+
+        const tbody = document.getElementById('recap-tbody');
+        if (!cnt) {
+          tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:32px;color:var(--text-muted);">Belum ada data nilai tersimpan.</td></tr>`;
+        } else {
+          tbody.innerHTML = list.map((r, i) => `
+            <tr>
+              <td>${i + 1}</td>
+              <td class="font-bold">${escapeHtml(r.studentName)}</td>
+              <td>${escapeHtml(r.studentClass)}</td>
+              <td style="text-align:center;color:#047857;font-weight:700;">${r.correct}</td>
+              <td style="text-align:center;color:#be123c;font-weight:700;">${r.wrong}</td>
+              <td style="text-align:center;color:#b45309;font-weight:600;">${r.blank}</td>
+              <td style="text-align:center;"><span class="score-pill ${r.score >= 75 ? 'score-pass' : 'score-fail'}">${r.score}</span></td>
+              <td><span class="method-pill ${r.method === 'Manual' ? 'manual' : ''}">${r.method}</span></td>
+              <td class="text-xs text-muted">${r.time || '-'}</td>
+              <td style="text-align:right;"><button class="btn btn-sm btn-danger-soft btn-del-res" data-rid="${r.id}">Hapus</button></td>
+            </tr>
+          `).join('');
+
+          tbody.querySelectorAll('.btn-del-res').forEach(b => {
+            b.addEventListener('click', () => {
+              results = results.filter(x => x.id !== b.dataset.rid);
+              saveResults(); updateBadge(); renderRecap();
+              showToast('Data siswa dihapus.', 'info');
+            });
+          });
+        }
+
+        // Analisis Butir Soal 1-25
+        const ag = document.getElementById('analysis-grid');
+        if (!cnt) {
+          ag.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-size:12px;padding:12px;">Belum ada data untuk dianalisis.</div>';
+        } else {
+          let html = '';
+          for (let i = 0; i < TOTAL_Q; i++) {
+            let ok = 0;
+            list.forEach(r => {
+              const k = answerKeys.find(x => x.id === r.keyId);
+              if (k && r.answers[i] && r.answers[i] === k.answers[i]) ok++;
+            });
+            const pct = Math.round((ok / cnt) * 100);
+            const color = pct >= 70 ? '#10b981' : (pct >= 40 ? '#f59e0b' : '#f43f5e');
+            html += `
+              <div class="analysis-card">
+                <div class="flex-between text-xs">
+                  <span class="font-bold">No. ${i + 1}</span>
+                  <span class="font-bold" style="color:${color};">${pct}%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${color};"></div></div>
+              </div>
+            `;
+          }
+          ag.innerHTML = html;
+        }
+      }
+
+      document.getElementById('recap-filter-key').addEventListener('change', renderRecap);
+      document.getElementById('recap-search').addEventListener('input', renderRecap);
+
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        const list = getFilteredResults();
+        if (!list.length) { showToast('Tidak ada data untuk diekspor.', 'warning'); return; }
+        const header = ['No', 'Nama Siswa', 'Kelas', 'Paket Ujian', 'Benar', 'Salah', 'Kosong', 'Nilai Akhir', 'Metode', 'Waktu', 'Jawaban (1-25)'];
+        const rows = list.map((r, i) => [
+          i + 1,
+          `"${(r.studentName || '').replace(/"/g, '""')}"`,
+          `"${(r.studentClass || '').replace(/"/g, '""')}"`,
+          `"${(r.keyName || '').replace(/"/g, '""')}"`,
+          r.correct, r.wrong, r.blank, r.score, r.method, r.time || '-',
+          `"${r.answers.map(a => a || '-').join('')}"`
+        ]);
+        const csv = '\uFEFF' + [header.join(','), ...rows.map(r => r.join(','))].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Rekap_LJK_25Soal_${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('File CSV berhasil diunduh!', 'success');
+      });
+
+      document.getElementById('btn-clear-recap').addEventListener('click', () => {
+        if (!results.length) return;
+        openConfirm('Hapus Semua Rekap', 'Semua data nilai siswa akan dihapus permanen. Lanjutkan?', () => {
+          results = []; saveResults(); updateBadge(); renderRecap();
+          showToast('Semua rekap nilai dihapus.', 'info');
+        });
+      });
+
+      // =======================================================
+      // TAB 5: CETAK LJK (FORMAT 40 NOMOR)
+      // =======================================================
+      function renderPrintLJK() {
+        const buildCol = (start, end) => {
+          let html = '<div class="ljk-col">';
+          for (let n = start; n <= end; n++) {
+            if (n === 26) {
+              html += '<div class="ljk-unused-banner">NO. 26–40 TIDAK DIGUNAKAN</div>';
+            }
+            const unusedCls = n >= 26 ? ' unused-marked' : '';
+            const bubbles = OPTIONS.map(o => `<div class="ljk-bubble">${o}</div>`).join('');
+            html += `<div class="ljk-q-row${unusedCls}"><span class="ljk-q-num">${n}.</span><div class="ljk-bubbles">${bubbles}</div></div>`;
+          }
+          html += '</div>';
+          return html;
+        };
+        document.getElementById('print-ljk-grid').innerHTML = buildCol(1, 20) + buildCol(21, 40);
+      }
+
+      document.getElementById('toggle-mark-unused').addEventListener('change', (e) => {
+        const area = document.getElementById('print-area');
+        area.classList.toggle('show-unused-mark', e.target.checked);
+        area.querySelectorAll('.ljk-q-row').forEach((row, idx) => {
+          if (idx >= 25) row.classList.toggle('unused-marked', e.target.checked);
+        });
+      });
+
+      // =======================================================
+      // INISIALISASI
+      // =======================================================
+      loadStorage();
+      renderHeaderKeySelect();
+      updateBadge();
+      renderPrintLJK();
+      renderScanGrid();
+      updateScanStats();
+      renderManualGrid();
+      updateManualStats();
+    })();
+  </script>
+</body>
+</html>
